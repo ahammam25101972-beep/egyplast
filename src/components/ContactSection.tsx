@@ -14,6 +14,7 @@ import {
   Award,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext.tsx';
+import { useSiteData } from '../context/SiteDataContext.tsx';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -30,58 +31,9 @@ export const ContactSection: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [activeBranchTab, setActiveBranchTab] = useState<'all' | 'cairo' | 'upper_egypt' | 'delta'>('all');
   const { isNavy } = useTheme();
-
-  const branches = [
-    {
-      id: 'cairo',
-      region: 'cairo',
-      city: 'القاهرة (Cairo)',
-      address: 'اركاديا مول - الدور الرابع - رقم E23',
-      sub: 'Arkadia Mall, 4th Floor, E23',
-    },
-    {
-      id: 'giza',
-      region: 'cairo',
-      city: 'الجيزة (Giza)',
-      address: 'شارع الهرم - أعلى بنك مصر',
-      sub: 'Al-Haram - Above Banque Misr Building',
-    },
-    {
-      id: 'fayoum',
-      region: 'upper_egypt',
-      city: 'الفيوم (Fayoum)',
-      address: 'منطقة دلة - بجوار أبراج القضاة',
-      sub: 'Dala Area - Beside Judges Towers',
-    },
-    {
-      id: 'minya',
-      region: 'upper_egypt',
-      city: 'المنيا (Minya)',
-      address: 'شارع 6 أكتوبر - تقسيم شادي',
-      sub: '6th of October St. - Shadi District',
-    },
-    {
-      id: 'kafr-elshikh',
-      region: 'delta',
-      city: 'كفر الشيخ (Kafr El-Sheikh)',
-      address: 'طريق السرايا الرئيسي',
-      sub: 'Elsraia Road',
-    },
-    {
-      id: 'tanta',
-      region: 'delta',
-      city: 'طنطا (Tanta)',
-      address: 'شارع ترعة سنارة - برج تبارك',
-      sub: 'Terat Senara St. - Tabarak Tower',
-    },
-    {
-      id: 'tenth-ramadan',
-      region: 'delta',
-      city: 'العاشر من رمضان (10th of Ramadan)',
-      address: 'الحي الحادي عشر (الحي 11)',
-      sub: 'Zone 11',
-    },
-  ];
+  const { siteData, addLead } = useSiteData();
+  const contact = siteData.contact;
+  const branches = contact.branches;
 
   const filteredBranches =
     activeBranchTab === 'all'
@@ -91,6 +43,15 @@ export const ContactSection: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    addLead({
+      type: 'contact',
+      name: formData.name,
+      phone: formData.phone,
+      email: formData.email,
+      city: formData.city,
+      subject: formData.serviceType,
+      details: formData.message || 'طلب تواصل وتسعير مباشر من نموذج الاتصال',
+    });
     setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
@@ -146,9 +107,9 @@ export const ContactSection: React.FC = () => {
               <span className="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 block mb-0.5">
                 مقر المصنع الرئيسي (Factory)
               </span>
-              <h4 className="text-base font-extrabold">بني سويف الجديدة 131/3</h4>
+              <h4 className="text-base font-extrabold">{contact.factoryTitle}</h4>
               <p className={`text-xs mt-1 leading-relaxed ${isNavy ? 'text-slate-300' : 'text-slate-600'}`}>
-                منطقة الصناعات المتوسطة - بني سويف الجديدة (Beni Swief Industrial Zone)
+                {contact.factoryDesc}
               </p>
             </div>
           </div>
@@ -168,9 +129,9 @@ export const ContactSection: React.FC = () => {
               <span className="text-xs font-mono font-bold text-red-600 dark:text-red-400 block mb-0.5">
                 المقر الإداري العام (Head Office)
               </span>
-              <h4 className="text-base font-extrabold">بني سويف - 3 شارع 10 أرض المحلج</h4>
+              <h4 className="text-base font-extrabold">{contact.hqTitle}</h4>
               <p className={`text-xs mt-1 leading-relaxed ${isNavy ? 'text-slate-300' : 'text-slate-600'}`}>
-                Beni Swief, 3 Ard Elmahlg St. No. 10
+                {contact.hqDesc}
               </p>
             </div>
           </div>
@@ -202,40 +163,40 @@ export const ContactSection: React.FC = () => {
               <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-white/5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-500">هاتف المبيعات 1:</span>
-                  <a href="tel:01011116316" className="font-mono font-bold text-emerald-600 hover:underline" dir="ltr">
-                    01011116316
+                  <a href={`tel:${contact.salesPhone1}`} className="font-mono font-bold text-emerald-600 hover:underline" dir="ltr">
+                    {contact.salesPhone1}
                   </a>
                 </div>
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-500">هاتف المبيعات 2:</span>
-                  <a href="tel:01025990336" className="font-mono font-bold text-emerald-600 hover:underline" dir="ltr">
-                    01025990336
+                  <a href={`tel:${contact.salesPhone2}`} className="font-mono font-bold text-emerald-600 hover:underline" dir="ltr">
+                    {contact.salesPhone2}
                   </a>
                 </div>
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-500">البريد الإلكتروني:</span>
-                  <a href="mailto:info@egyplast.net" className="font-mono font-bold text-cyan-600 hover:underline">
-                    info@egyplast.net
+                  <a href={`mailto:${contact.salesEmail}`} className="font-mono font-bold text-cyan-600 hover:underline">
+                    {contact.salesEmail}
                   </a>
                 </div>
               </div>
 
               <div className="mt-3 pt-3 border-t border-slate-100 dark:border-white/5 flex gap-2">
                 <a
-                  href="https://wa.me/201011116316?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%87%D9%88%D9%85%20%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA"
+                  href={`https://wa.me/${contact.whatsappMain}?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%87%D9%88%D9%85%20%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-300 hover:bg-emerald-100 flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
-                  <span>واتساب 01011116316</span>
+                  <span>واتساب {contact.salesPhone1}</span>
                 </a>
                 <a
-                  href="https://wa.me/201025990336?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%87%D9%88%D9%85%20%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA"
+                  href={`https://wa.me/2${contact.salesPhone2}?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%87%D9%88%D9%85%20%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="py-1.5 px-3 rounded-lg text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-300 hover:bg-emerald-100 flex items-center justify-center transition-colors"
-                  title="واتساب 01025990336"
+                  title={`واتساب ${contact.salesPhone2}`}
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                 </a>
@@ -261,27 +222,27 @@ export const ContactSection: React.FC = () => {
               <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-white/5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-500">هاتف إدارة التصدير:</span>
-                  <a href="tel:01066693585" className="font-mono font-bold text-sky-600 hover:underline" dir="ltr">
-                    01066693585
+                  <a href={`tel:${contact.exportPhone}`} className="font-mono font-bold text-sky-600 hover:underline" dir="ltr">
+                    {contact.exportPhone}
                   </a>
                 </div>
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-500">بريد التصدير الرسمي:</span>
-                  <a href="mailto:export@egyplast.net" className="font-mono font-bold text-sky-600 hover:underline">
-                    export@egyplast.net
+                  <a href={`mailto:${contact.exportEmail}`} className="font-mono font-bold text-sky-600 hover:underline">
+                    {contact.exportEmail}
                   </a>
                 </div>
               </div>
 
               <div className="mt-3 pt-3 border-t border-slate-100 dark:border-white/5">
                 <a
-                  href="https://wa.me/201066693585?text=Hello%20Egy%20Plast%20Export%20Department,%20inquiry%20regarding%20Home%20Plast%20products"
+                  href={`https://wa.me/2${contact.exportPhone}?text=Hello%20Egy%20Plast%20Export%20Department,%20inquiry%20regarding%20Home%20Plast%20products`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-1.5 px-3 rounded-lg text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-300 hover:bg-sky-100 flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
-                  <span>تواصل مباشر مع التصدير (01066693585)</span>
+                  <span>تواصل مباشر مع التصدير ({contact.exportPhone})</span>
                 </a>
               </div>
             </div>

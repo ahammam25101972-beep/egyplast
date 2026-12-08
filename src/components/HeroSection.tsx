@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext.tsx';
+import { useSiteData } from '../context/SiteDataContext.tsx';
 
 interface HeroSectionProps {
   onOpenCalculator: () => void;
@@ -21,6 +22,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 }) => {
   const [activeNode, setActiveNode] = useState<'hot' | 'cold' | 'drain' | 'filter'>('cold');
   const { isNavy } = useTheme();
+  const { siteData } = useSiteData();
+  const { hero } = siteData;
 
   const nodeSpecs = {
     cold: {
@@ -99,9 +102,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               }`}
             >
               <span className="w-2 h-2 rounded-full bg-cyan-500 animate-ping" />
-              <span className="font-semibold text-cyan-600 dark:text-cyan-400">هوم بلاست للسباكة الحديثة</span>
+              <span className="font-semibold text-cyan-600 dark:text-cyan-400">{hero.badgeTitle}</span>
               <span className="text-slate-400">·</span>
-              <span className={isNavy ? 'text-slate-300' : 'text-slate-600'}>ضمان معتمد حتى 25 عاماً</span>
+              <span className={isNavy ? 'text-slate-300' : 'text-slate-600'}>{hero.badgeWarranty}</span>
             </div>
 
             {/* Main Headline */}
@@ -110,11 +113,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 isNavy ? 'text-white' : 'text-slate-900'
               }`}
             >
-              هندسة السباكة الذكية{' '}
+              {hero.headlinePart1}{' '}
               <span className="bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 bg-clip-text text-transparent">
-                بأعلى معايير الأمان
+                {hero.headlineHighlight}
               </span>
-              {' '}والمتانة الدائمة
+              {' '}{hero.headlinePart2}
             </h1>
 
             {/* Value Proposition */}
@@ -123,7 +126,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 isNavy ? 'text-slate-300' : 'text-slate-600'
               }`}
             >
-              نبتكر حلول السباكة المتكاملة في <span className={isNavy ? 'text-white font-semibold' : 'text-slate-900 font-bold'}>إيجي بلاست - هوم بلاست ®</span> عبر أرقى أنظمة أنابيب PPR، شبكات الصرف الصحي الصامت، وتجهيزات المياه الحديثة بأعلى معايير الجودة والأمان، مع توريد مباشر من مصنعنا ببني سويف لجميع محافظات مصر والتصدير الدولي.
+              {hero.description}
             </p>
 
             {/* Call to Actions (CTAs) */}
@@ -132,7 +135,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={onOpenCalculator}
                 className="relative group inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-500 hover:to-rose-500 shadow-[0_0_20px_rgba(239,68,68,0.4)] hover:shadow-[0_0_30px_rgba(239,68,68,0.6)] transition-all duration-300 active:scale-95 cursor-pointer"
               >
-                <span>احسب تكلفة السباكة فوراً</span>
+                <span>{hero.primaryCtaText}</span>
                 <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
               </button>
 
@@ -145,7 +148,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 }`}
               >
                 <Droplets className="w-4 h-4 text-cyan-500" />
-                <span>استكشف كتالوج المنتجات</span>
+                <span>{hero.secondaryCtaText}</span>
               </button>
             </div>
 
@@ -157,22 +160,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             >
               <div className="flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span className={isNavy ? 'text-slate-200' : 'text-slate-800 font-semibold'}>ضمان مصنعي 25 سنة</span>
+                <span className={isNavy ? 'text-slate-200' : 'text-slate-800 font-semibold'}>{hero.trustMarker1}</span>
               </div>
               <span className="text-slate-400">/</span>
               <div className="flex items-center gap-1.5">
                 <Award className="w-4 h-4 text-cyan-500 shrink-0" />
-                <span className={isNavy ? 'text-slate-200' : 'text-slate-800 font-semibold'}>معايير ألمانية DIN & ISO</span>
+                <span className={isNavy ? 'text-slate-200' : 'text-slate-800 font-semibold'}>{hero.trustMarker2}</span>
               </div>
               <span className="text-slate-400">/</span>
               <div className="flex items-center gap-1.5">
                 <Flame className="w-4 h-4 text-red-500 shrink-0" />
-                <span className={isNavy ? 'text-slate-200' : 'text-slate-800 font-semibold'}>تحمل حراري حتى 95°C</span>
+                <span className={isNavy ? 'text-slate-200' : 'text-slate-800 font-semibold'}>{hero.trustMarker3}</span>
               </div>
               <span className="text-slate-400">/</span>
               <div className="flex items-center gap-1.5">
                 <Activity className="w-4 h-4 text-blue-500 shrink-0" />
-                <span className={isNavy ? 'text-slate-200' : 'text-slate-800 font-semibold'}>تحمل ضغط 25 بار</span>
+                <span className={isNavy ? 'text-slate-200' : 'text-slate-800 font-semibold'}>{hero.trustMarker4}</span>
               </div>
             </div>
 

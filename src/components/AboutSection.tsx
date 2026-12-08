@@ -12,37 +12,13 @@ import {
 } from 'lucide-react';
 import { HomePlastLogo } from './HomePlastLogo.tsx';
 import { useTheme } from '../context/ThemeContext.tsx';
+import { useSiteData } from '../context/SiteDataContext.tsx';
 
 export const AboutSection: React.FC = () => {
   const { isNavy } = useTheme();
-
-  const comparisonItems = [
-    {
-      feature: 'المواد الخام المعتمدة',
-      homePlast: 'خامات نقية 100% من مواد (PP-R) و(U-PVC) و(PPH) المتطورة',
-      traditional: 'خلطات بلاستيكية مجهولة المصدر ومعاد تدويرها تفتقر للمتانة',
-    },
-    {
-      feature: 'رقابة واختبارات الجودة',
-      homePlast: 'مختبرات متطورة مجهزة بكافة أجهزة فحص الضغط والمطابقة الدقيقة',
-      traditional: 'فحص عشوائي دون اختبارات معملية موثقة قبل التوريد',
-    },
-    {
-      feature: 'التحمل الحراري والهيدروليكي',
-      homePlast: 'مقاومة فائقة للضغط العالي ودرجات الحرارة القصوى بدون أي تشوه',
-      traditional: 'ضعف في نقاط اللحام وتآكل سريع بفعل الضغط والحرارة',
-    },
-    {
-      feature: 'الاستدامة ومقاومة التكلس',
-      homePlast: 'أسطح داخلية فائقة الانسيابية تمنع الترسبات والانسداد نهائياً',
-      traditional: 'ترسبات كلسية سريعة تؤدي لضيق المسار وضعف التدفق',
-    },
-    {
-      feature: 'الضمان والاعتماد الصناعي',
-      homePlast: 'تصنيع مصري بمواصفات عالمية تأسس عام 2016 بضمان معتمد',
-      traditional: 'غياب وثائق الضمان الرسمية وصعوبة متابعة ما بعد البيع',
-    },
-  ];
+  const { siteData } = useSiteData();
+  const { about } = siteData;
+  const comparisonItems = about.comparisonItems;
 
   return (
     <section
@@ -56,10 +32,10 @@ export const AboutSection: React.FC = () => {
         {/* Main Section Header */}
         <div className="text-right max-w-3xl mb-16">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-red-500 tracking-wider mb-2">
-            <span>نبذة عن عائلة "هوم بلاست" (Homeplast)</span>
+            <span>{about.badgeSubtitle}</span>
             <span>·</span>
             <span className={isNavy ? 'text-slate-400' : 'text-slate-500'}>
-              شركة إيجي بلاست للاستيراد والتصدير وتصنيع الأدوات الصحية
+              {about.companyFullName}
             </span>
           </div>
 
@@ -68,18 +44,14 @@ export const AboutSection: React.FC = () => {
               isNavy ? 'text-white' : 'text-slate-900'
             }`}
           >
-            رواد تصنيع الأنابيب والوصلات{' '}
+            {about.headlinePart1}{' '}
             <span className="bg-gradient-to-r from-red-600 via-rose-500 to-red-600 bg-clip-text text-transparent">
-              منذ عام 2016
+              {about.headlineHighlight}
             </span>
           </h2>
 
           <p className={`text-sm sm:text-base leading-relaxed ${isNavy ? 'text-slate-300' : 'text-slate-600'}`}>
-            نحن مصنع متخصص في إنتاج الأنابيب والوصلات والملحقات البلاستيكية المصنوعة من أجود خامات 
-            <strong className="text-cyan-600 dark:text-cyan-400 mx-1">(U-PVC)</strong> و
-            <strong className="text-red-600 mx-1">(PP-R)</strong> و
-            <strong className="text-emerald-600 mx-1">(PPH)</strong>.
-            يقع مصنعنا بالمنطقة الصناعية بمحافظة بني سويف في جمهورية مصر العربية.
+            {about.introParagraph}
           </p>
         </div>
 
@@ -101,31 +73,31 @@ export const AboutSection: React.FC = () => {
                 Official Trade Mark
               </span>
               <h3 className={`text-xl font-extrabold mb-1 ${isNavy ? 'text-white' : 'text-slate-900'}`}>
-                عائلة هوم بلاست (Homeplast)
+                {about.brandTitle}
               </h3>
               
               <div className="my-3 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">
-                شركة إيجي بلاست للاستيراد والتصدير وتصنيع الأدوات الصحية
+                {about.companyFullName}
               </div>
 
               <p className={`text-xs mb-6 leading-relaxed ${isNavy ? 'text-slate-300' : 'text-slate-600'}`}>
-                المنطقة الصناعية بمحافظة بني سويف - مصر. إنتاج معتمد للأنابيب والوصلات والملحقات البلاستيكية.
+                {about.factoryLocationText}
               </p>
 
               {/* Fast Stats Single-line */}
               <div className={`w-full pt-4 border-t flex items-center justify-around text-xs ${isNavy ? 'border-white/10 text-slate-300' : 'border-slate-200 text-slate-700'}`}>
                 <div className="flex flex-col items-center">
-                  <span className="font-mono text-base font-extrabold text-red-500">2016</span>
+                  <span className="font-mono text-base font-extrabold text-red-500">{about.foundedYear}</span>
                   <span className="text-[10px] text-slate-500">سنة التأسيس</span>
                 </div>
                 <span className="text-slate-300 dark:text-slate-700">|</span>
                 <div className="flex flex-col items-center">
-                  <span className="font-mono text-base font-extrabold text-cyan-600 dark:text-cyan-400">3 خامات</span>
+                  <span className="font-mono text-base font-extrabold text-cyan-600 dark:text-cyan-400">{about.materialsCountText}</span>
                   <span className="text-[10px] text-slate-500">PP-R / UPVC / PPH</span>
                 </div>
                 <span className="text-slate-300 dark:text-slate-700">|</span>
                 <div className="flex flex-col items-center">
-                  <span className="font-mono text-base font-extrabold text-emerald-500">100%</span>
+                  <span className="font-mono text-base font-extrabold text-emerald-500">{about.labControlPercent}</span>
                   <span className="text-[10px] text-slate-500">رقابة مخبرية</span>
                 </div>
               </div>
@@ -145,13 +117,13 @@ export const AboutSection: React.FC = () => {
                 </div>
                 <div>
                   <h4 className={`text-xs font-bold ${isNavy ? 'text-white' : 'text-slate-900'}`}>
-                    مختبرات الفحص والرقابة الدقيقة
+                    {about.labTitle}
                   </h4>
                   <span className="text-[11px] text-slate-500">أنظمة فحص متكاملة داخل المصنع</span>
                 </div>
               </div>
               <p className={`text-xs leading-relaxed ${isNavy ? 'text-slate-300' : 'text-slate-600'}`}>
-                تخضع عمليات الإنتاج لرقابة دقيقة داخل مختبراتنا؛ لضمان مطابقة المنتجات للمواصفات والمعايير المطلوبة. وقد تم تجهيز مختبراتنا بكافة الأنظمة والأجهزة اللازمة لإجراء جميع اختبارات المطابقة الضرورية.
+                {about.labDescription}
               </p>
             </div>
           </div>
@@ -214,7 +186,7 @@ export const AboutSection: React.FC = () => {
               <div className="flex items-center gap-2 text-xs text-slate-500 pt-2 border-t border-slate-100 dark:border-white/5">
                 <Factory className="w-4 h-4 text-red-500 shrink-0" />
                 <span>
-                  تأسس مصنعنا عام 2016 ويقع في المنطقة الصناعية بمحافظة بني سويف في مصر.
+                  تأسس مصنعنا عام {about.foundedYear} ويقع في المنطقة الصناعية بمحافظة بني سويف في مصر.
                 </span>
               </div>
             </div>
@@ -230,10 +202,10 @@ export const AboutSection: React.FC = () => {
                 <span>رؤيتنا (Our Vision)</span>
               </div>
               <h3 className={`text-lg sm:text-xl font-bold mb-3 ${isNavy ? 'text-white' : 'text-slate-900'}`}>
-                الريادة في تقديم حلول مبتكرة تلبي احتياجات عملائنا
+                {about.visionTitle}
               </h3>
               <p className={`text-xs sm:text-sm leading-relaxed mb-4 ${isNavy ? 'text-slate-300' : 'text-slate-600'}`}>
-                أن نكون الشركة الرائدة في تصنيع منتجات PP-R وUPVC وPPH عالية الجودة، مع السعي الدائم لتقديم حلول مبتكرة تلبي احتياجات عملائنا.
+                {about.visionDescription}
               </p>
 
               <div className="space-y-2.5">

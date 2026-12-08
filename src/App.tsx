@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { ThemeProvider, useTheme } from './context/ThemeContext.tsx';
+import { SiteDataProvider } from './context/SiteDataContext.tsx';
 import { Navbar } from './components/Navbar.tsx';
 import { HeroSection } from './components/HeroSection.tsx';
 import { AboutSection } from './components/AboutSection.tsx';
@@ -11,14 +12,32 @@ import { ContactSection } from './components/ContactSection.tsx';
 import { BlogSection } from './components/BlogSection.tsx';
 import { Footer } from './components/Footer.tsx';
 import { FloatingActions } from './components/FloatingActions.tsx';
+import { AdminDashboard } from './components/AdminDashboard.tsx';
 
 function MainApp() {
   const { isNavy } = useTheme();
+  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => {
+    const hash = window.location.hash.toLowerCase();
+    return hash === '#admin' || hash === '#/admin';
+  });
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.toLowerCase();
+      setIsAdminRoute(hash === '#admin' || hash === '#/admin');
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   const scrollToSection = (id: string) => {
     const elem = document.getElementById(id);
     elem?.scrollIntoView({ behavior: 'smooth' });
   };
+
+  if (isAdminRoute) {
+    return <AdminDashboard />;
+  }
 
   return (
     <div
@@ -73,7 +92,9 @@ function MainApp() {
 export default function App() {
   return (
     <ThemeProvider>
-      <MainApp />
+      <SiteDataProvider>
+        <MainApp />
+      </SiteDataProvider>
     </ThemeProvider>
   );
 }

@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext.tsx';
+import { useSiteData } from '../context/SiteDataContext.tsx';
 
 export const PlumbingCostCalculator: React.FC = () => {
   const [propertyType, setPropertyType] = useState<'apartment' | 'floor' | 'villa' | 'commercial'>('villa');
@@ -19,21 +20,12 @@ export const PlumbingCostCalculator: React.FC = () => {
   const [kitchens, setKitchens] = useState(2);
   const [tier, setTier] = useState<'gold' | 'platinum' | 'silver'>('gold');
   const [consultationBooked, setConsultationBooked] = useState(false);
-  const [bookingForm, setBookingForm] = useState({ name: '', phone: '', city: 'الرياض' });
+  const [bookingForm, setBookingForm] = useState({ name: '', phone: '', city: 'القاهرة' });
   const { isNavy } = useTheme();
+  const { siteData, addLead } = useSiteData();
 
-  const propertyMultipliers = {
-    apartment: { pprMeters: 65, pvcMeters: 40, baseCost: 3200 },
-    floor: { pprMeters: 95, pvcMeters: 60, baseCost: 5400 },
-    villa: { pprMeters: 180, pvcMeters: 120, baseCost: 11500 },
-    commercial: { pprMeters: 260, pvcMeters: 190, baseCost: 18000 },
-  };
-
-  const tierMultipliers = {
-    silver: { costFactor: 1.0, label: 'فئة هوم بلاست القياسية (PPR PN20)', warranty: '15 عاماً' },
-    gold: { costFactor: 1.35, label: 'فئة هوم بلاست الذهبية (PPR Fiber PN25 + صرف صامت)', warranty: '25 عاماً' },
-    platinum: { costFactor: 1.75, label: 'فئة هوم بلاست بلاتينيوم (الشبكة الذكية مع صمامات تحكم مركزية)', warranty: '30 عاماً' },
-  };
+  const propertyMultipliers = siteData.calculator.propertyMultipliers;
+  const tierMultipliers = siteData.calculator.tierMultipliers;
 
   const currentProp = propertyMultipliers[propertyType];
   const currentTier = tierMultipliers[tier];
@@ -41,12 +33,25 @@ export const PlumbingCostCalculator: React.FC = () => {
   const totalPprMeters = Math.round(currentProp.pprMeters + bathrooms * 18 + kitchens * 14);
   const totalPvcMeters = Math.round(currentProp.pvcMeters + bathrooms * 12 + kitchens * 8);
   const totalFittings = Math.round((bathrooms + kitchens) * 26);
-  const estimatedCost = Math.round((currentProp.baseCost + (bathrooms * 1450) + (kitchens * 950)) * currentTier.costFactor);
+  const estimatedCost = Math.round(
+    (currentProp.baseCost +
+      bathrooms * siteData.calculator.bathroomCostEgp +
+      kitchens * siteData.calculator.kitchenCostEgp) *
+      currentTier.costFactor
+  );
   const costMin = Math.round(estimatedCost * 0.9);
   const costMax = Math.round(estimatedCost * 1.15);
 
   const handleBookVisit = (e: React.FormEvent) => {
     e.preventDefault();
+    addLead({
+      type: 'calculator_booking',
+      name: bookingForm.name,
+      phone: bookingForm.phone,
+      city: bookingForm.city,
+      subject: `حجز معاينة مقايسة (${propertyType} - ${currentTier.label})`,
+      details: `${bathrooms} دورات مياه، ${kitchens} مطابخ | التكلفة التقديرية: ${costMin.toLocaleString()} - ${costMax.toLocaleString()} ج.م`,
+    });
     setConsultationBooked(true);
     setTimeout(() => {
       setConsultationBooked(false);
@@ -278,7 +283,7 @@ export const PlumbingCostCalculator: React.FC = () => {
               </span>
               <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white text-neon-cyan">
                 {costMin.toLocaleString()} - {costMax.toLocaleString()}{' '}
-                <span className="text-sm font-normal text-slate-300">ريال / ج.م</span>
+                <span className="text-sm font-normal text-slate-300">جنيه مصري (ج.م)</span>
               </div>
               <span className="text-[10px] text-emerald-400 block mt-1">
                 * تشمل أنابيب التغذية والصرف والمحابس مع فحص الضغط وضمان هوم بلاست
